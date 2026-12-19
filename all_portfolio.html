@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все портфолио</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="all-portfolio-container">
+        <form method="GET" action="{{ url_for('all_portfolios') }}" style="max-width: 100%; padding: 0; background: none; box-shadow: none; margin-bottom: 20px;">
+            <select name="skill" onchange="this.form.submit()">
+                <option value="">— Все навыки —</option>
+                {% for skill in all_skills %}
+                    <option value="{{ skill }}" {% if skill == selected_skill %}selected{% endif %}>{{ skill }}</option>
+                {% endfor %}
+            </select>
+        </form>
+
+        <h1 class="all-title">Все портфолио</h1>
+        <div class="grid">
+            {% for p in portfolios %}
+            <div class="card">
+                <img
+                    src="{{ url_for('static', filename=p['avatar'] if p['avatar'] else 'placeholder.png') }}"
+                    alt="{{ p['name'] }}"
+                >
+                <a href="{{ url_for('user_portfolio', user_uuid=p['uuid']) }}">{{ p['name'] }}</a>
+                <p class="bio-preview">{{ p['bio'] }}</p>
+
+                {% if p['skills'] %}
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px;">
+                    {% for s in p['skills'] %}
+                        <span class="badge">{{ s }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; margin-bottom: 40px;">
+        <a href="{{ url_for('create') }}" class="button-secondary">Создать новое портфолио</a>
+    </div>
+</body>
+</html>
